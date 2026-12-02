@@ -1,0 +1,92 @@
+{
+  "champion_model": "Gradient Boosting Regressor",
+  "evaluation_metrics": [
+    {
+      "model_name": "Level-0 Baseline (Mean Predictor)",
+      "mae": 3.6459,
+      "rmse": 4.5502,
+      "r2_score": -0.0097
+    },
+    {
+      "model_name": "Linear Regression",
+      "mae": 1.5976,
+      "rmse": 2.3512,
+      "r2_score": 0.7304
+    },
+    {
+      "model_name": "Ridge Regression",
+      "mae": 1.5913,
+      "rmse": 2.3455,
+      "r2_score": 0.7317
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "mae": 1.1936,
+      "rmse": 2.002,
+      "r2_score": 0.8045
+    },
+    {
+      "model_name": "Gradient Boosting Regressor",
+      "mae": 1.1395,
+      "rmse": 1.8763,
+      "r2_score": 0.8283
+    }
+  ],
+  "top_features": {
+    "G2": 0.7744,
+    "absences": 0.1311,
+    "reason_home": 0.0292,
+    "G1": 0.0127,
+    "age": 0.0123,
+    "famrel": 0.0048,
+    "guardian_other": 0.0038,
+    "studytime": 0.0032,
+    "schoolsup_no": 0.0031,
+    "Fjob_services": 0.0027,
+    "health": 0.0027,
+    "romantic_yes": 0.0018,
+    "Walc": 0.0017,
+    "failures": 0.0017,
+    "goout": 0.0017
+  },
+  "numerical_cols": [
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences",
+    "G1",
+    "G2"
+  ],
+  "categorical_cols": [
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic"
+  ],
+  "training_samples": 316,
+  "test_samples": 79,
+  "training_date": "2026-11-14",
+  "baseline_mae": 3.6459
+}

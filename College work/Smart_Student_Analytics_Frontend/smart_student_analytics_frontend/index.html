@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMetric | Student Performance Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-art">
+      <div class="brand brand-light"><span class="brand-mark">E</span><span>EduMetric</span></div>
+      <div class="login-art-copy">
+        <span class="eyebrow">SMART STUDENT PERFORMANCE</span>
+        <h1>Turn academic data<br>into <em>better outcomes.</em></h1>
+        <p>One clear view of attendance, academic progress and performance insights.</p>
+        <div class="art-stats">
+          <div><strong>360°</strong><span>Academic view</span></div>
+          <div><strong>Live</strong><span>Progress insights</span></div>
+          <div><strong>ML</strong><span>Score estimation</span></div>
+        </div>
+      </div>
+      <div class="art-orb orb-one"></div><div class="art-orb orb-two"></div>
+    </div>
+    <div class="login-panel">
+      <div class="login-box">
+        <div class="brand brand-dark"><span class="brand-mark">E</span><span>EduMetric</span></div>
+        <span class="eyebrow muted">WELCOME BACK</span>
+        <h2>Sign in to your workspace</h2>
+        <p class="subtle">Use the demo access to explore your dashboard.</p>
+        <form id="login-form">
+          <label for="email">Email address</label>
+          <input id="email" type="email" value="student@edumetric.edu" required />
+          <label for="password">Password</label>
+          <input id="password" type="password" value="demo123" required />
+          <label for="role">Continue as</label>
+          <select id="role"><option value="student">Student</option><option value="teacher">Teacher / Administrator</option></select>
+          <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="login-note"><span class="dot"></span> Demo mode · Connect your backend to enable real authentication</p>
+      </div>
+      <div class="login-footer">Smart Student Performance &amp; Analytics System <span>·</span> SRS v1.1</div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand brand-dark sidebar-brand"><span class="brand-mark">E</span><span>EduMetric</span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span> Analytics</button>
+        <button class="nav-item" data-page="students"><span class="nav-icon">♙</span> Student records</button>
+        <button class="nav-item" data-page="attendance"><span class="nav-icon">◷</span> Attendance</button>
+        <button class="nav-item" data-page="prediction"><span class="nav-icon">✳</span> ML prediction <span class="nav-tag">AI</span></button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span> Reports</button>
+        <button class="nav-item" data-page="model-performance">
+  <span class="nav-icon">▥</span> Model Performance
+</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Explore your academic insights and track progress.</p></div>
+        <button class="nav-item logout" id="logout"><span class="nav-icon">↪</span> Sign out</button>
+        <div class="sidebar-version">EDUMETRIC <span>VERSION 1.1</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-page">Overview</strong></div>
+        <div class="top-actions">
+          <span class="top-date" id="today-date"></span>
+          <button class="icon-button" title="Notifications">♧<i></i></button>
+          <div class="profile">
+            <div class="avatar" id="avatar">AC</div>
+            <div><strong id="profile-name">Aditya Chaudhary</strong><small id="profile-role">Student</small></div>
+            <span class="chevron">⌄</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-overview">
+          <div class="page-heading">
+            <div><span class="eyebrow muted" id="welcome-label">STUDENT WORKSPACE</span><h1>Good afternoon, <span id="welcome-name">Aditya</span> <span class="wave">✦</span></h1><p>Here’s your academic performance at a glance.</p></div>
+            <button class="btn btn-outline" id="export-overview">↓ <span>Export summary</span></button>
+          </div>
+          <div class="notice"><span class="notice-icon">✦</span><div><strong>Your progress, all in one place</strong><p>Review your academic indicators and use the prediction tool to estimate your final score.</p></div><button class="notice-close" id="close-notice">×</button></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Overall average</span><span class="metric-icon purple">◈</span></div><div class="metric-value">78.4<span class="unit">%</span></div><div class="metric-foot"><span class="trend positive">↗ 4.2%</span><span>vs. previous term</span></div><div class="mini-bars"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:88%"></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Attendance</span><span class="metric-icon blue">◷</span></div><div class="metric-value">92<span class="unit">%</span></div><div class="metric-foot"><span class="trend positive">Good standing</span><span>Target: 85%</span></div><div class="progress-track"><div style="width:92%"></div></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Assignments</span><span class="metric-icon orange">▤</span></div><div class="metric-value">18<span class="unit">/20</span></div><div class="metric-foot"><span class="trend positive">90% completed</span><span>2 pending</span></div><div class="progress-track orange-track"><div style="width:90%"></div></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Predicted final score</span><span class="metric-icon green">✳</span></div><div class="metric-value">16.8<span class="unit">/20</span></div><div class="metric-foot"><span class="trend neutral">ML estimate</span><span>Regression model</span></div><div class="prediction-scale"><span>0</span><div><i style="width:84%"></i></div><span>20</span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel performance-panel">
+              <div class="panel-heading"><div><h3>Performance overview</h3><p>Your academic progress across recent assessments</p></div><select class="small-select" id="performance-range"><option>This semester</option><option>Last semester</option></select></div>
+              <div class="chart-legend"><span><i class="legend-dot purple-dot"></i> Marks</span><span><i class="legend-dot blue-dot"></i> Average</span></div>
+              <canvas id="performance-chart" height="245"></canvas>
+            </article>
+            <article class="panel attendance-panel">
+              <div class="panel-heading"><div><h3>Attendance summary</h3><p>Class participation snapshot</p></div><button class="more-btn">···</button></div>
+              <div class="attendance-chart-wrap"><canvas id="attendance-chart" width="190" height="190"></canvas><div class="donut-label"><strong>92%</strong><span>Present</span></div></div>
+              <div class="attendance-legend"><div><span><i class="legend-dot purple-dot"></i> Present</span><strong>92%</strong></div><div><span><i class="legend-dot pale-dot"></i> Absent</span><strong>8%</strong></div></div>
+              <div class="attendance-caption"><span class="status-dot"></span> You are above the 85% attendance target.</div>
+            </article>
+          </div>
+          <div class="bottom-grid">
+            <article class="panel subjects-panel"><div class="panel-heading"><div><h3>Subject performance</h3><p>Latest assessment results</p></div><button class="text-button" data-go="analytics">View analytics →</button></div><div id="subject-list"></div></article>
+            <article class="panel activity-panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Your latest academic updates</p></div></div><div class="activity-list"><div class="activity-item"><span class="activity-symbol purple">✓</span><div><strong>Mathematics assignment submitted</strong><small>Assignment 04 · Today, 10:42 AM</small></div><b class="activity-status">Done</b></div><div class="activity-item"><span class="activity-symbol blue">↗</span><div><strong>Internal assessment updated</strong><small>Computer Science · Yesterday</small></div><b class="activity-status">New</b></div><div class="activity-item"><span class="activity-symbol orange">◷</span><div><strong>Attendance record updated</strong><small>Data Structures · 22 Nov 2026</small></div><b class="activity-status">Logged</b></div></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-heading"><div><span class="eyebrow muted">ACADEMIC INSIGHTS</span><h1>Performance analytics</h1><p>Explore trends and compare your academic indicators.</p></div><button class="btn btn-outline" id="export-analytics">↓ Export report</button></div>
+          <div class="metric-grid compact-metrics"><article class="metric-card"><div class="metric-top"><span>Average marks</span><span class="metric-icon purple">◈</span></div><div class="metric-value">78.4<span class="unit">%</span></div><div class="metric-foot"><span class="trend positive">↗ Improving</span></div></article><article class="metric-card"><div class="metric-top"><span>Best subject</span><span class="metric-icon green">✦</span></div><div class="metric-value text-value">Mathematics</div><div class="metric-foot"><span class="trend positive">88 / 100</span></div></article><article class="metric-card"><div class="metric-top"><span>Subjects tracked</span><span class="metric-icon blue">▦</span></div><div class="metric-value">5</div><div class="metric-foot"><span>Current semester</span></div></article></div>
+          <article class="panel chart-wide"><div class="panel-heading"><div><h3>Marks trend</h3><p>Assessment-wise academic progress</p></div></div><canvas id="analytics-chart" height="300"></canvas></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Subject comparison</h3><p>Latest marks by subject</p></div></div><div id="analytics-subjects" class="comparison-list"></div></article>
+        </section>
+
+        <section class="page" id="page-students">
+          <div class="page-heading"><div><span class="eyebrow muted">ACADEMIC DATABASE</span><h1>Student records</h1><p>View and manage academic information.</p></div><button class="btn btn-primary" id="add-student">＋ Add student</button></div>
+          <article class="panel"><div class="table-toolbar"><div class="search-wrap">⌕ <input id="student-search" placeholder="Search by student name or ID..." /></div><span class="table-count">Showing <strong id="student-count">5</strong> students</span></div><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>PROGRAM</th><th>ATTENDANCE</th><th>AVERAGE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="students-table"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-attendance">
+          <div class="page-heading"><div><span class="eyebrow muted">CLASS PARTICIPATION</span><h1>Attendance</h1><p>Monitor attendance percentage and class records.</p></div></div>
+          <div class="metric-grid compact-metrics"><article class="metric-card"><div class="metric-top"><span>Overall attendance</span><span class="metric-icon purple">◷</span></div><div class="metric-value">92<span class="unit">%</span></div><div class="metric-foot"><span class="trend positive">Above target</span></div></article><article class="metric-card"><div class="metric-top"><span>Classes attended</span><span class="metric-icon blue">✓</span></div><div class="metric-value">46</div><div class="metric-foot"><span>Out of 50 classes</span></div></article><article class="metric-card"><div class="metric-top"><span>Classes missed</span><span class="metric-icon orange">−</span></div><div class="metric-value">4</div><div class="metric-foot"><span>Across all subjects</span></div></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Subject-wise attendance</h3><p>Attendance percentage by subject</p></div></div><div id="attendance-subjects" class="comparison-list"></div></article>
+        </section>
+
+        <section class="page" id="page-prediction">
+          <div class="page-heading"><div><span class="eyebrow muted">MACHINE LEARNING</span><h1>Final score prediction</h1><p>Estimate the final G3 grade using academic performance indicators.</p></div><span class="model-pill"><i></i> Regression model</span></div>
+          <div class="prediction-layout">
+            <article class="panel prediction-form-panel"><div class="panel-heading"><div><h3>Enter academic indicators</h3><p>Use values from your academic record.</p></div></div>
+              <form id="prediction-form" class="prediction-form">
+                <div class="form-grid"><div><label for="g1">First period grade (G1)</label><input id="g1" type="number" min="0" max="20" step="0.1" value="14" required></div><div><label for="g2">Second period grade (G2)</label><input id="g2" type="number" min="0" max="20" step="0.1" value="16" required></div><div><label for="studytime">Weekly study time</label><select id="studytime"><option value="1">Less than 2 hours</option><option value="2" selected>2–5 hours</option><option value="3">5–10 hours</option><option value="4">More than 10 hours</option></select></div><div><label for="failures">Past class failures</label><input id="failures" type="number" min="0" max="4" value="0" required></div><div><label for="absences">Absences</label><input id="absences" type="number" min="0" max="100" value="4" required></div><div><label for="age">Age</label><input id="age" type="number" min="15" max="25" value="19" required></div></div>
+                <details class="optional-fields"><summary>Additional model features <span>+</span></summary><div class="form-grid extra-grid"><div><label for="medu">Mother's education (0–4)</label><input id="medu" type="number" min="0" max="4" value="2">
+                  
+                  
+                type="number" min="0" max="4" value="2"></div><div><label for="fedu">Father's education (0–4)</label><input id="fedu" type="number" min="0" max="4" value="2"></div><div><label for="traveltime">Travel time (1–4)</label><input id="traveltime" type="number" min="1" max="4" value="1"></div><div><label for="famrel">Family relationship (1–5)</label><input id="famrel" type="number" min="1" max="5" value="4"></div><div><label for="freetime">Free time (1–5)</label><input id="freetime" type="number" min="1" max="5" value="3"></div><div><label for="goout">Going out (1–5)</label><input id="goout" type="number" min="1" max="5" value="2"></div><div><label for="dalc">Workday alcohol (1–5)</label><input id="dalc" type="number" min="1" max="5" value="1"></div><div><label for="walc">Weekend alcohol (1–5)</label><input id="walc" type="number" min="1" max="5" value="1"></div><div><label for="health">Health (1–5)</label><input id="health" type="number" min="1" max="5" value="4"></div></div></details>
+                <button class="btn btn-primary btn-full" type="submit">✳ Generate prediction <span>→</span></button>
+              </form>
+            </article>
+            <article class="panel prediction-result"><div class="result-top"><span class="result-icon">✳</span><span class="eyebrow muted">YOUR PREDICTION</span></div><div id="prediction-value" class="result-score">—<small>/20</small></div><h3 id="prediction-heading">Your estimate will appear here</h3><p id="prediction-description">Enter your academic indicators and generate a prediction to view the estimated final grade.</p><div class="result-scale"><div class="scale-labels"><span>0</span><span>10</span><span>20</span></div><div class="scale-track"><div id="result-scale-fill"></div></div></div><div class="estimate-note">ⓘ This is an ML-generated estimate, not a guaranteed academic outcome.</div><div id="prediction-status" class="prediction-status">Demo preview is ready</div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading"><div><span class="eyebrow muted">PERFORMANCE SUMMARY</span><h1>Reports</h1><p>Academic summaries and performance insights.</p></div><button class="btn btn-primary" id="download-report">↓ Download summary</button></div>
+          <div class="report-grid"><article class="panel report-card"><span class="report-icon purple">▤</span><h3>Academic performance summary</h3><p>Overview of marks, subject progress and attendance indicators.</p><button class="text-button" id="report-performance">Generate summary →</button></article><article class="panel report-card"><span class="report-icon blue">◷</span><h3>Attendance report</h3><p>Attendance percentage and subject-wise participation.</p><button class="text-button" id="report-attendance">Generate summary →</button></article><article class="panel report-card"><span class="report-icon green">✳</span><h3>Prediction report</h3><p>Estimated final grade and machine-learning context.</p><button class="text-button" id="report-prediction">Generate summary →</button></article></div>
+          <article class="panel insight-panel"><div class="panel-heading"><div><h3>Academic insights</h3><p>Highlights based on the available demo data</p></div></div><div class="insight-row"><span class="insight-check">↗</span><div><strong>Consistent attendance</strong><p>Attendance is currently 92%, which is above the 85% target.</p></div></div><div class="insight-row"><span class="insight-check">✦</span><div><strong>Strongest subject</strong><p>Mathematics has the highest latest assessment score in this sample.</p></div></div><div class="insight-row"><span class="insight-check">◎</span><div><strong>Keep tracking progress</strong><p>Review marks and attendance regularly to identify areas that may need support.</p></div></div></article>
+        </section>
+      </div>
+
+<section class="page" id="page-model-performance">
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow muted">MACHINE LEARNING INSIGHTS</span>
+      <h1>Model Performance</h1>
+      <p>Evaluate and compare trained machine learning models.</p>
+    </div>
+    <span class="model-pill">Gradient Boosting Regressor</span>
+  </div>
+
+  <div class="metric-grid compact-metrics">
+    <article class="metric-card">
+      <div class="metric-top"><span>Best R² Score</span></div>
+      <div class="metric-value" id="model-r2">—</div>
+      <div class="metric-foot"><span>Model accuracy indicator</span></div>
+    </article>
+
+    <article class="metric-card">
+      <div class="metric-top"><span>Mean Absolute Error</span></div>
+      <div class="metric-value" id="model-mae">—</div>
+      <div class="metric-foot"><span>Lower is better</span></div>
+    </article>
+
+    <article class="metric-card">
+      <div class="metric-top"><span>RMSE</span></div>
+      <div class="metric-value" id="model-rmse">—</div>
+      <div class="metric-foot"><span>Lower is better</span></div>
+    </article>
+  </div>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Model comparison</h3>
+        <p>Performance across all evaluated regression models</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>MODEL</th>
+            <th>MAE</th>
+            <th>RMSE</th>
+            <th>R² SCORE</th>
+          </tr>
+        </thead>
+        <tbody id="model-comparison-table">
+          <tr><td colspan="4">Loading model metrics...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Dataset information</h3>
+        <p>Training and testing distribution</p>
+      </div>
+    </div>
+    <div class="metric-grid compact-metrics">
+      <div class="metric-card">
+        <div class="metric-top"><span>Training samples</span></div>
+        <div class="metric-value" id="training-samples">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top"><span>Testing samples</span></div>
+        <div class="metric-value" id="testing-samples">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top"><span>Champion model</span></div>
+        <div class="metric-value text-value" id="champion-model">—</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Top feature importance</h3>
+        <p>Features contributing most to model predictions</p>
+      </div>
+    </div>
+    <div id="feature-importance-list"></div>
+  </article>
+
+  <div id="metrics-status" class="prediction-status">
+    Connecting to ML metrics service...
+  </div>
+</section>
+
+      <footer class="main-footer"><span>© 2026 EduMetric · Smart Student Performance &amp; Analytics System</span><span>Built for academic insight <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
